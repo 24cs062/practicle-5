@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events & Student Profiles - Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        .demo-section {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid #3b82f6;
+        }
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .feature-list li:before {
+            content: "✅ ";
+            margin-right: 0.5rem;
+        }
+        .launch-btn {
+            display: inline-block;
+            background: #3b82f6;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 1rem 0;
+            transition: background 0.3s;
+        }
+        .launch-btn:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎯 Events & Student Profiles - JSON Demo</h1>
+    
+    <div class="demo-section">
+        <h2>📚 Learning Objectives</h2>
+        <ul class="feature-list">
+            <li><strong>JSON Parsing:</strong> Learn how to fetch and parse JSON data</li>
+            <li><strong>Array Methods:</strong> Master map, filter, reduce, find, and sort</li>
+            <li><strong>Object Manipulation:</strong> Work with complex data structures</li>
+            <li><strong>Pagination Logic:</strong> Implement efficient data pagination</li>
+            <li><strong>Modular Architecture:</strong> Build reusable components</li>
+            <li><strong>Search & Filter:</strong> Create dynamic search functionality</li>
+        </ul>
+    </div>
+
+    <div class="demo-section">
+        <h2>🚀 Key Features</h2>
+        <ul class="feature-list">
+            <li>Dynamic JSON data loading and parsing</li>
+            <li>Real-time search with debouncing</li>
+            <li>Efficient pagination system</li>
+            <li>Responsive card-based UI</li>
+            <li>Tab navigation between events and students</li>
+            <li>Modern CSS with animations</li>
+            <li>Mobile-friendly design</li>
+            <li>Error handling and loading states</li>
+        </ul>
+    </div>
+
+    <div class="demo-section">
+        <h2>💻 Technical Implementation</h2>
+        <h3>JSON Parsing Example:</h3>
+        <div class="code-block">
+async loadData() {
+    const response = await fetch('data/events.json');
+    const data = await response.json();
+    this.eventsData = data.events;
+}
+        </div>
+
+        <h3>Array Manipulation Examples:</h3>
+        <div class="code-block">
+// Filter events by category
+const workshops = events.filter(event => 
+    event.category === 'Workshop'
+);
+
+// Map student names
+const names = students.map(student => student.name);
+
+// Calculate total revenue
+const revenue = events.reduce((sum, event) => 
+    sum + (event.price * event.currentAttendees), 0
+);
+        </div>
+
+        <h3>Pagination Logic:</h3>
+        <div class="code-block">
+getCurrentPageData() {
+    const startIndex = (this.currentPage - 1) * this.itemsPerPage;
+    const endIndex = startIndex + this.itemsPerPage;
+    return this.filteredData.slice(startIndex, endIndex);
+}
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h2>🎨 UI Components</h2>
+        <h3>Event Cards Include:</h3>
+        <ul>
+            <li>Event images with category badges</li>
+            <li>Date, time, and location information</li>
+            <li>Attendance tracking with progress bars</li>
+            <li>Pricing and registration buttons</li>
+        </ul>
+
+        <h3>Student Cards Include:</h3>
+        <ul>
+            <li>Profile avatars and academic info</li>
+            <li>Skills and interests as interactive tags</li>
+            <li>Social media links (GitHub, LinkedIn)</li>
+            <li>Contact and profile view actions</li>
+        </ul>
+    </div>
+
+    <div class="demo-section">
+        <h2>📊 Data Structure</h2>
+        <p><strong>Events Data:</strong> 10 sample events with details like title, date, location, pricing, and attendance</p>
+        <p><strong>Students Data:</strong> 12 student profiles with academic info, skills, projects, and social links</p>
+        <p><strong>Search Fields:</strong> Multiple searchable fields for comprehensive filtering</p>
+    </div>
+
+    <div class="demo-section">
+        <h2>🔧 How to Use</h2>
+        <ol>
+            <li>Click the <strong>"Events"</strong> or <strong>"Students"</strong> tabs to switch views</li>
+            <li>Use the <strong>search box</strong> to find specific items</li>
+            <li>Navigate through pages using <strong>pagination controls</strong></li>
+            <li>Click <strong>action buttons</strong> to interact with items</li>
+            <li>View <strong>responsive design</strong> on different screen sizes</li>
+        </ol>
+    </div>
+
+    <div class="demo-section">
+        <h2>🎓 Learning Outcomes</h2>
+        <p>After exploring this demo, you'll understand:</p>
+        <ul>
+            <li>How to parse and work with JSON data</li>
+            <li>Essential JavaScript array methods</li>
+            <li>Component-based architecture patterns</li>
+            <li>Pagination implementation strategies</li>
+            <li>Modern web development practices</li>
+            <li>Responsive design principles</li>
+        </ul>
+    </div>
+
+    <div style="text-align: center; margin: 2rem 0;">
+        <a href="index.html" class="launch-btn">🚀 Launch Application</a>
+    </div>
+
+    <div class="demo-section">
+        <h2>📁 Project Files</h2>
+        <ul>
+            <li><code>index.html</code> - Main application</li>
+            <li><code>styles.css</code> - Modern CSS styling</li>
+            <li><code>js/main.js</code> - Application logic</li>
+            <li><code>js/utils.js</code> - Utility functions</li>
+            <li><code>js/pagination.js</code> - Pagination logic</li>
+            <li><code>js/components.js</code> - UI components</li>
+            <li><code>data/events.json</code> - Events data</li>
+            <li><code>data/students.json</code> - Students data</li>
+        </ul>
+    </div>
+
+    <footer style="text-align: center; margin-top: 3rem; padding: 2rem; background: #f8f9fa; border-radius: 8px;">
+        <p><strong>🎯 Perfect for learning JSON parsing, array manipulation, and modern web development!</strong></p>
+        <p>Built with vanilla JavaScript, modern CSS, and best practices.</p>
+    </footer>
+</body>
+</html>
